@@ -49,7 +49,7 @@ export function createClock(): Clock {
   };
 }
 
-/** Never moves. For the stills behind ?debug. */
+/** Never moves. For the stills in the case study and behind ?debug. */
 export const FROZEN_CLOCK: Clock = {
   now: () => 0,
   sync: () => 0,

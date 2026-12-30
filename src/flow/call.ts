@@ -878,6 +878,8 @@ function say(
         : isFirst
           ? TIMING.aiPause
           : TIMING.callerPause;
+    } else if (message.from === 'link') {
+      at += TIMING.linkPause;
     }
     queue.push({ at, kind: 'say', message });
   }

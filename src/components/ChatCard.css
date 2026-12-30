@@ -12,6 +12,7 @@
   flex-direction: column;
   height: 436px;
   overflow: hidden;
+  container: chat / size;
   border-radius: 24px;
   background: var(--card);
 }
@@ -69,6 +70,14 @@
   grid-area: 1 / 1;
 }
 
+.chat__body {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
 /* Reversed, so the browser itself keeps the newest message in view. */
 .chat__scroll {
   display: flex;
@@ -86,6 +95,10 @@
   flex-direction: column;
   gap: 10px;
   padding: 16px 20px 20px;
+}
+
+.chat__body--order .chat__messages {
+  padding-bottom: 98px;
 }
 
 .bubble {

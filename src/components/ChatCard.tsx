@@ -1,13 +1,15 @@
 import { animate, AnimatePresence, m, useMotionValue } from 'motion/react';
 import { useLayoutEffect, useRef, type ReactNode } from 'react';
 import { MOTION } from '../config/timing';
-import { CALLERS } from '../data/callers';
+import { CALLERS, type PlacedOrder } from '../data/callers';
 import { ANSWERS_THIS_WEEK, type ChatMessage } from '../data/chats';
 import { fitBox, mixBox, ramp, type Box } from '../motion/box';
 import { isReduced } from '../motion/reduced';
 import { useHasMounted } from '../motion/useHasMounted';
 import type { ChatView, Scene } from '../scene';
 import { CallTime, TimeOfDay } from './CallTime';
+import { OrderRow } from './OrderRow';
+import { PayLink } from './PayLink';
 import './ChatCard.css';
 
 /** What is beside the tablet: usually the phone call, seen from the caller's side. */
@@ -62,7 +64,7 @@ function AnswersThisWeek() {
   );
 }
 
-function Call({ caller, status, time, messages, typing }: ChatView) {
+function Call({ caller, status, time, messages, typing, order }: ChatView) {
   const { name, initials } = CALLERS[caller];
   return (
     <>
@@ -90,7 +92,10 @@ function Call({ caller, status, time, messages, typing }: ChatView) {
           {'timer' in time ? <CallTime timer={time.timer} /> : <TimeOfDay clock={time.clock} />}
         </p>
       </header>
-      <Messages messages={messages} typing={typing} />
+      <div className={order ? 'chat__body chat__body--order' : 'chat__body'}>
+        <Messages messages={messages} typing={typing} />
+        <OrderRow view={order} />
+      </div>
     </>
   );
 }
@@ -98,12 +103,15 @@ function Call({ caller, status, time, messages, typing }: ChatView) {
 function Messages({ messages, typing }: Pick<ChatView, 'messages' | 'typing'>) {
   const hasMounted = useHasMounted();
   const enter = hasMounted.current;
+  const list = useRef<HTMLUListElement>(null);
 
   const items = messages.map((message, index) =>
     message.from === 'note' ? (
       <Note key={`note-${index}`} enter={enter} isWaiting={message.isWaiting}>
         {message.text}
       </Note>
+    ) : message.from === 'link' ? (
+      <LinkBubble key={index} title={message.text} order={message.order!} enter={enter} />
     ) : (
       <Bubble key={index} from={message.from} enter={enter}>
         {message.text}
@@ -113,32 +121,56 @@ function Messages({ messages, typing }: Pick<ChatView, 'messages' | 'typing'>) {
   // Has the key of the message to come, in the same list, so the same bubble turns into it.
   if (typing) items.push(<Bubble key={messages.length} from="ai" enter={enter} />);
 
+  useLayoutEffect(() => {
+    list.current!.dataset.height = `${listHeight(list.current!)}`;
+  });
+
   return (
     <div className="chat__scroll">
-      <ul className="chat__messages">{items}</ul>
+      <ul className="chat__messages" ref={list}>
+        {items}
+      </ul>
     </div>
   );
 }
 
-/** New items rise or drop in. The ones above glide up to make room, instead of jumping. */
-function useChatMotion(enter: boolean, startX: number, startY: number) {
+/** How much of the chat is below the top of the list, with the order under it. */
+const listHeight = (list: HTMLElement) => {
+  const scroll = list.parentElement!;
+  return list.offsetHeight + scroll.parentElement!.offsetHeight - scroll.offsetHeight;
+};
+
+/**
+ * New items rise or drop in. The ones above glide up to make room, instead of jumping. Without a
+ * `startY`, the new item comes from below as far as the others move, so they all slide as one.
+ */
+function useChatMotion(enter: boolean, startX: number, startY: number | 'slide') {
   const ref = useRef<HTMLLIElement>(null);
   const x = useMotionValue(enter ? startX : 0);
-  const y = useMotionValue(enter ? startY : 0);
+  const y = useMotionValue(enter && startY !== 'slide' ? startY : 0);
   const opacity = useMotionValue(enter ? 1e-3 : 1);
   const lastBottom = useRef<number>(null);
+  const slide = useRef<number>(null);
 
   useLayoutEffect(() => {
+    if (enter && startY === 'slide' && !isReduced) {
+      const list = ref.current!.offsetParent as HTMLElement;
+      // Still the height from before this item, because the list is measured after its items. Kept,
+      // because in development React runs this twice.
+      slide.current ??= listHeight(list) - Number(list.dataset.height ?? 0);
+      y.jump(slide.current);
+    }
     animate(x, 0, MOTION.spring);
     animate(y, 0, MOTION.spring);
     animate(opacity, 1, MOTION.bubbleFade);
-  }, [x, y, opacity]);
+    // Only on arrival.
+  }, []);
 
   // The list hangs from its bottom, so that is where every item is measured from.
   useLayoutEffect(() => {
     const item = ref.current!;
     const list = item.offsetParent as HTMLElement;
-    const bottom = list.offsetHeight - item.offsetTop - item.offsetHeight;
+    const bottom = listHeight(list) - item.offsetTop - item.offsetHeight;
     const moved = lastBottom.current === null ? 0 : bottom - lastBottom.current;
     lastBottom.current = bottom;
     if (moved === 0 || isReduced) return;
@@ -166,6 +198,24 @@ function Note({
   );
 }
 
+/** The link to pay, under the message that promised it. */
+function LinkBubble({
+  title,
+  order,
+  enter,
+}: {
+  title: string;
+  order: PlacedOrder;
+  enter: boolean;
+}) {
+  const motion = useChatMotion(enter, 0, 'slide');
+  return (
+    <m.li {...motion} className="pay-link">
+      <PayLink title={title} order={order} />
+    </m.li>
+  );
+}
+
 const AI_CORNERS = [20, 20, 6, 20];
 
 /** A message, or typing dots while it has no text yet. */
@@ -179,7 +229,11 @@ function Bubble({
   children?: ReactNode;
 }) {
   const side = from === 'ai' ? 1 : -1;
-  const motion = useChatMotion(enter, side * MOTION.bubbleRise, MOTION.bubbleRise);
+  const motion = useChatMotion(
+    enter,
+    side * MOTION.bubbleRise,
+    from === 'caller' ? 'slide' : MOTION.bubbleRise,
+  );
   const { ref } = motion;
   const face = useRef<HTMLSpanElement>(null);
   const text = useRef<HTMLSpanElement>(null);

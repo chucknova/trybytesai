@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { SCENES, type SceneId } from '../debug/scenes';
+import { SCENES, type SceneId } from '../stills/scenes';
 import { announce, NOTHING_SAID } from './announcements';
 
 /** Everything a screen reader would say while these states follow each other. */

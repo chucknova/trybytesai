@@ -25,6 +25,21 @@
   line-height: 20px;
 }
 
+.page__link {
+  position: relative;
+  color: inherit;
+  font-weight: 600;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+
+/* Easier to tap than the words alone. */
+.page__link::after {
+  position: absolute;
+  inset: -8px -8px -2px;
+  content: '';
+}
+
 .page__buttons {
   display: flex;
   gap: 4px;
@@ -102,13 +117,13 @@
 }
 
 .page__main--phone + .page__footer {
-  padding: 10px max(12px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom))
+  padding: 4px max(12px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom))
     max(12px, env(safe-area-inset-left));
 }
 
 .page__main--phone + .page__footer .page__note {
   font-size: 12px;
-  line-height: 16px;
+  line-height: 14.6px;
 }
 
 .stage--phone,

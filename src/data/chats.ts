@@ -10,8 +10,10 @@ import {
 /** Everything that is said in the chats, and what the chat notes about the kitchen. */
 
 export interface ChatMessage {
-  from: 'ai' | 'caller' | 'note';
+  from: 'ai' | 'caller' | 'note' | 'link';
   text: string;
+  /** For a link: the order it pays for. */
+  order?: PlacedOrder;
   /** A note about something that isn't settled yet. */
   isWaiting?: boolean;
   /** Leaves time to read the answer to their last question. */
@@ -21,6 +23,11 @@ export interface ChatMessage {
 const ai = (text: string): ChatMessage => ({ from: 'ai', text });
 const caller = (text: string): ChatMessage => ({ from: 'caller', text });
 const note = (text: string): ChatMessage => ({ from: 'note', text });
+const payLink = (order: PlacedOrder): ChatMessage => ({
+  from: 'link',
+  text: 'Pay for your Cedar Grill order',
+  order,
+});
 const textTo = (id: CallerId, words: string) =>
   ai(`Hi ${CALLERS[id].firstName}, it's Cedar Grill. ${words}`);
 
@@ -181,6 +188,7 @@ function orderEnding(
   if (told === 'link') {
     return [
       textTo(id, `Here's the link to pay ${total} for ${amount} ${dish}, ${dayAt(order)}.`),
+      payLink(order),
       caller('Paid, thank you!'),
     ];
   }
@@ -198,6 +206,7 @@ function orderEnding(
             ai(
               `The kitchen can do it. ${amount} ${dish}, ${dayAt(order)}, ${total}. I'm texting you a link to pay.`,
             ),
+            payLink(order),
             caller('Amazing, paying now.'),
           ]
         : [
@@ -205,6 +214,7 @@ function orderEnding(
               id,
               `We can do ${amount} ${dish} for ${dayAt(order)}. That's ${total}. Here's the link to pay.`,
             ),
+            payLink(order),
             caller('Paid, thank you!'),
           ];
     case 'fewer':
@@ -217,6 +227,7 @@ function orderEnding(
             ),
         caller(`${amount} is enough, yes.`),
         link,
+        payLink(order),
       ];
     case 'later':
     case 'evenLater':
@@ -234,6 +245,7 @@ function orderEnding(
               : 'Yes, that works.',
         ),
         link,
+        payLink(order),
       ];
     default:
       return [

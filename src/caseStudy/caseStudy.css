@@ -1,0 +1,623 @@
+/*
+ * One rem is 10 pixels of the 1440 wide Figma frame. It grows a little on big screens, and text
+ * never gets smaller than it can be read.
+ */
+html {
+  height: auto;
+  background: #d63f00; /* what shows when a page is pulled past its ends */
+  font-size: clamp(8.8px, 100vw / 144, 11.6px);
+  scroll-padding-top: 88px;
+
+  --page: min(104rem, 100% - 2 * max(20px, 5vw));
+  --ground: #f6f6f3;
+  --panel-grey: #f4f4f0;
+  --orange: #d63f00;
+  --ink: #191919;
+  --ink-soft: #5c5b56;
+  --ink-pale: #7d7b73;
+  --hairline: #dcdcd5;
+  --font-page: 'Host Grotesk Variable', system-ui, sans-serif;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-floating: 0 1px 3px rgb(41 36 26 / 0.05), 0 20px 40px -12px rgb(41 36 26 / 0.16);
+}
+
+body,
+#root {
+  height: auto;
+}
+
+body {
+  overflow-x: clip;
+  background: var(--ground);
+  color: var(--ink);
+  font: 400 max(1.8rem, 16px) / 1.5 var(--font-page);
+}
+
+[data-opening] body {
+  background: var(--orange);
+}
+
+ol {
+  list-style: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* The demo keeps its own fonts and colors. */
+.device {
+  position: relative;
+  color: var(--text);
+  font: var(--type-body);
+}
+
+/* The menu */
+
+.menu {
+  position: fixed;
+  z-index: 10;
+  top: max(16px, env(safe-area-inset-top));
+  left: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: min(104rem, 100vw - 2 * max(20px, 5vw));
+  height: 60px;
+  border-radius: 30px;
+  color: #fff;
+  font: 400 15px/20px var(--font-page);
+  transform: translateX(-50%);
+  transition:
+    width 0.45s var(--ease),
+    padding 0.45s var(--ease),
+    background-color 0.25s,
+    box-shadow 0.25s,
+    color 0.25s;
+}
+
+.menu--floating {
+  width: min(94rem, 100vw - 24px);
+  padding: 0 8px 0 24px;
+  background: rgb(255 255 255 / 0.94);
+  box-shadow: var(--shadow-floating);
+  color: var(--ink);
+  backdrop-filter: blur(12px);
+}
+
+.menu a {
+  display: flex;
+  flex: none;
+  align-items: center;
+  height: 36px;
+  border-radius: 18px;
+  color: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.menu .menu__name {
+  height: 44px;
+  font-weight: 600;
+}
+
+.menu__list {
+  position: relative;
+  display: flex;
+  padding: 4px;
+  overflow-x: auto;
+  border-radius: 22px;
+  background: rgb(122 29 2 / 0.28);
+  scrollbar-width: none;
+  transition: background-color 0.25s;
+}
+
+.menu--floating .menu__list {
+  background: #f1f1ec;
+}
+
+.menu .menu__link {
+  position: relative;
+  padding: 0 14px;
+  transition: background-color 0.15s;
+}
+
+.menu__link:hover {
+  background: rgb(255 255 255 / 0.14);
+}
+
+.menu--floating .menu__link:hover {
+  background: rgb(25 25 25 / 0.05);
+}
+
+.menu__link[aria-current] {
+  font-weight: 500;
+}
+
+.menu__marker-place {
+  position: absolute;
+  left: 0;
+}
+
+.menu__marker {
+  display: block;
+  height: 36px;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(41 36 26 / 0.14);
+  opacity: 0;
+  transition:
+    transform 0.4s var(--ease),
+    width 0.4s var(--ease),
+    opacity 0.2s;
+}
+
+.menu .menu__demo {
+  height: 44px;
+  padding: 0 20px;
+  border-radius: 22px;
+  background: #fff;
+  color: var(--ink);
+  font-weight: 500;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.menu--floating .menu__demo {
+  background: var(--orange);
+  color: #fff;
+}
+
+.menu--floating .menu__demo:hover {
+  background: #bb3700;
+}
+
+/* Room for every link. */
+@media (max-width: 1099px) {
+  .menu--floating .menu__name {
+    display: none;
+  }
+
+  .menu--floating {
+    padding-left: 8px;
+  }
+}
+
+@media (max-width: 359px) {
+  .menu:not(.menu--floating) {
+    gap: 8px;
+    width: calc(100vw - 24px);
+    font-size: 14px;
+  }
+
+  .menu .menu__demo {
+    padding: 0 14px;
+  }
+}
+
+/* On small screens it shows the name at the top, and the links after that. */
+@media (max-width: 899px) {
+  .menu:not(.menu--floating) .menu__list {
+    display: none;
+  }
+
+  .menu--floating {
+    gap: 8px;
+    padding: 0 8px;
+  }
+
+  .menu__list {
+    flex: 1;
+    mask-image: linear-gradient(to left, transparent, #000 24px); /* there is more to scroll to */
+  }
+
+  .menu__list li:last-child {
+    padding-right: 20px;
+  }
+}
+
+/* The cover */
+
+.cover {
+  --tablet: var(--page);
+  --below: 38%; /* how much of the tablet comes out of the orange */
+
+  position: relative;
+  display: grid;
+  justify-items: center;
+  padding: 18.4rem 0 0;
+  color: #fff;
+  text-align: center;
+}
+
+.cover > * {
+  position: relative;
+}
+
+.cover > .cover__sky {
+  position: absolute;
+  inset: 0;
+  bottom: calc(min(104rem, 100vw - 2 * max(20px, 5vw)) * 0.272 + 11rem);
+  background: var(--orange);
+}
+
+.lights {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.lights span {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(max(9rem, 60px));
+}
+
+.lights .lights__one {
+  right: -12%;
+  bottom: -28%;
+  width: 62%;
+  height: 48%;
+  background: #ff8a4c;
+  opacity: 0.85;
+  rotate: -18deg;
+  animation: drift 16s ease-in-out infinite alternate;
+}
+
+.lights .lights__two {
+  bottom: -8%;
+  left: -18%;
+  width: 60%;
+  height: 32%;
+  background: #ff7033;
+  opacity: 0.75;
+  rotate: 14deg;
+  animation: drift 21s ease-in-out -6s infinite alternate-reverse;
+}
+
+.lights .lights__fold {
+  bottom: 0;
+  left: 26%;
+  width: 52%;
+  height: 20%;
+  background: #b03200;
+  opacity: 0.45;
+  rotate: -10deg;
+}
+
+@keyframes drift {
+  from {
+    transform: translate(-6%, 8%);
+  }
+  to {
+    transform: translate(8%, -10%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lights span {
+    animation: none;
+  }
+}
+
+.cover__question {
+  font: 500 10.4rem/1 var(--font-page);
+  letter-spacing: -0.045em;
+}
+
+.cover__word,
+.cover__tap {
+  display: inline-block;
+}
+
+.cover__answer {
+  width: min(70rem, 100% - 2 * max(20px, 5vw));
+  margin-top: 2.8rem;
+  font-size: max(2rem, 16px);
+  text-wrap: pretty;
+}
+
+.cover__by {
+  margin-top: 3.2rem;
+  font: 500 max(1.6rem, 15px) / 1.3 var(--font-page);
+}
+
+.portfolio {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 6px 0;
+  color: inherit;
+  font-weight: 400;
+  text-underline-offset: 0.2em;
+}
+
+.cover__tablet {
+  z-index: 1;
+  width: var(--page);
+  aspect-ratio: 1270 / 910;
+  margin-top: 7.2rem;
+  text-align: left;
+}
+
+.cover__note {
+  width: min(80rem, 100% - 2 * max(20px, 5vw));
+  height: 11rem;
+  padding-top: 4.4rem;
+  color: #65645f;
+  font-size: max(1.5rem, 14px);
+  text-wrap: balance;
+}
+
+/* Only orange, until the words are ready to arrive. */
+[data-opening] .menu,
+[data-opening] .cover > * {
+  visibility: hidden;
+}
+
+@media (max-width: 599px) {
+  .cover {
+    padding-top: 116px;
+  }
+
+  .cover__question {
+    padding: 0 20px;
+    font-size: min(13.4vw, 60px);
+  }
+
+  .cover__break {
+    display: none;
+  }
+
+  .cover__answer {
+    margin-top: 20px;
+  }
+
+  .cover__by {
+    margin-top: 16px;
+  }
+
+  .portfolio {
+    display: block;
+  }
+
+  .cover__tablet {
+    width: calc(100% - 24px);
+    aspect-ratio: auto;
+    margin-top: 28px;
+  }
+
+  .cover > .cover__sky {
+    bottom: 260px;
+  }
+
+  .cover .lights {
+    top: 40%;
+  }
+
+  .cover__note {
+    height: auto;
+    padding-top: 24px;
+  }
+}
+
+/* What the parts share */
+
+.part {
+  width: var(--page);
+  margin: 0 auto;
+  padding-top: max(18.4rem, 112px);
+}
+
+.part .part {
+  width: auto;
+}
+
+.cover + section > .part:first-child {
+  padding-top: max(14rem, 88px);
+}
+
+.opener {
+  display: grid;
+  gap: 2.4rem;
+  justify-items: start;
+}
+
+.opener .button {
+  margin-top: 0.4rem;
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 500 max(1.6rem, 15px) / 1.3 var(--font-page);
+}
+
+.label__icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--orange);
+  color: #fff;
+  font-size: 18px;
+}
+
+.title {
+  max-width: 78rem;
+  font: 500 max(5.2rem, 34px) / 1.08 var(--font-page);
+  letter-spacing: -0.032em;
+}
+
+.title--small {
+  font-size: max(4.4rem, 30px);
+}
+
+.title .caption__soft,
+.story__heading .caption__soft {
+  display: block;
+  color: var(--ink-pale);
+}
+
+.text {
+  max-width: 58rem;
+  color: var(--ink-soft);
+  font-size: max(1.9rem, 17px);
+  text-wrap: pretty;
+}
+
+.small {
+  color: #65645f;
+  font: 400 max(1.5rem, 14px) / 1.4 var(--font-page);
+  letter-spacing: 0;
+}
+
+.card {
+  border-radius: max(4rem, 28px);
+  background: #fff;
+}
+
+.card__title {
+  font: 500 max(2.8rem, 23px) / 1.2 var(--font-page);
+  letter-spacing: -0.02em;
+}
+
+.card__text {
+  color: var(--ink-soft);
+  font-size: max(1.7rem, 16px);
+  text-wrap: pretty;
+}
+
+.floating {
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: var(--shadow-floating);
+}
+
+/* A button whose arrow flies off, and comes back from the other side. */
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  height: 50px;
+  padding: 0 7px 0 22px;
+  border-radius: 25px;
+  background: var(--orange);
+  color: #fff;
+  font: 500 16px/1 var(--font-page);
+  text-decoration: none;
+  transition:
+    background-color 0.2s,
+    transform 0.2s var(--ease);
+}
+
+.button:hover {
+  background: #bb3700;
+}
+
+.button:active {
+  transform: scale(0.97);
+}
+
+.button--light,
+.button--light:hover {
+  background: #fff;
+  color: var(--ink);
+}
+
+.button__circle {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.2);
+  font-size: 16px;
+}
+
+.button--light .button__circle {
+  background: var(--orange);
+  color: #fff;
+}
+
+.button__circle svg {
+  grid-area: 1 / 1;
+  transition: transform 0.4s var(--ease);
+}
+
+.button__circle svg:last-child {
+  transform: translate(-28px, 28px);
+}
+
+.button:hover .button__circle svg:first-child {
+  transform: translate(28px, -28px);
+}
+
+.button:hover .button__circle svg:last-child {
+  transform: none;
+}
+
+@media (max-width: 599px) {
+  .title {
+    font-size: 34px;
+  }
+
+  .title--small {
+    font-size: 30px;
+  }
+}
+
+/* The end */
+
+.ending {
+  position: relative;
+  margin-top: max(18.4rem, 112px);
+  overflow: hidden;
+  background: var(--orange);
+  color: #fff;
+}
+
+/* Away from the words, which need the plain orange behind them. */
+.ending .lights__one {
+  right: -30%;
+  bottom: -80%;
+}
+
+.ending .lights__two {
+  bottom: -46%;
+  left: -34%;
+}
+
+.ending__inside {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 40px;
+  width: var(--page);
+  margin: 0 auto;
+  padding: max(12rem, 80px) 0 max(9.6rem, 72px);
+}
+
+.ending__by {
+  font: 500 max(4.4rem, 30px) / 1.1 var(--font-page);
+  letter-spacing: -0.03em;
+}
+
+.ending .portfolio {
+  margin: 8px 0 0;
+  font-size: max(2rem, 17px);
+}
+
+.ending__note {
+  max-width: 48rem;
+  margin-top: 2.8rem;
+  font-size: max(1.6rem, 15px);
+}

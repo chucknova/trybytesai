@@ -56,7 +56,10 @@ export function Stage({ scene, act }: StageProps) {
           <footer className="page__footer">
             <p className="page__note">
               My own concept for Bytes AI, not an official project. The restaurant, callers and
-              prices are made up.
+              prices are made up.{' '}
+              <a className="page__link" href="/case-study/">
+                Read the case study
+              </a>
             </p>
             <div className="page__buttons">
               {isOffered && <IconButton icon={CornersOutIcon} label="Full screen" onTap={enter} />}

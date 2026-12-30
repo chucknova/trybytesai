@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { FROZEN_CLOCK } from '../clock/Clock';
 import { ClockContext } from '../clock/useClock';
 import { Stage } from '../components/Stage';
-import { SCENE_IDS, SCENES, type SceneId } from './scenes';
+import { SCENE_IDS, SCENES, type SceneId } from '../stills/scenes';
 import './DebugStage.css';
 
 function sceneFromUrl(): SceneId {

@@ -1,6 +1,7 @@
 import { domAnimation, LazyMotion, MotionConfig } from 'motion/react';
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { Stage } from './components/Stage';
+import { storyFrom } from './data/stories';
 import { useCall, type Act } from './flow/useCall';
 import { isReduced } from './motion/reduced';
 import { sceneOf } from './scene';
@@ -26,9 +27,24 @@ export function App() {
   );
 }
 
+const storyInAddress = storyFrom(location.search);
+
 function LiveCall() {
-  const { state, act } = useCall();
+  const { state, act } = useCall(storyInAddress);
   useSounds(state);
+
+  // A story opened from the case study starts without a tap, so the first one after that counts.
+  useEffect(() => {
+    if (!storyInAddress) return;
+    const events = ['pointerup', 'keydown'] as const;
+    const unlock = () => {
+      unlockSound();
+      events.forEach((event) => window.removeEventListener(event, unlock));
+    };
+    events.forEach((event) => window.addEventListener(event, unlock));
+    return () => events.forEach((event) => window.removeEventListener(event, unlock));
+  }, []);
+
   const startWithSound: Act = (action) => {
     if (action.type === 'start') unlockSound();
     act(action);

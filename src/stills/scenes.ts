@@ -29,7 +29,10 @@ import {
 } from '../flow/call';
 import { sceneOf, type Scene } from '../scene';
 
-/** Every state as a still, with the times shown in the Figma frames. The clock is frozen at 0. */
+/**
+ * Every state as a still. The clock is frozen at 0. The times are the ones in the Figma frames, except
+ * a few in Sam's call that are later, so its timer never goes back when the case study plays them.
+ */
 
 const SEC = 1_000;
 
@@ -197,17 +200,26 @@ export const SCENES = {
     lines: { sam: line(waiting(ASKING), ASKED, 39) },
     card: options('sam'),
   }),
-  'sending-yes': sending('yes', 23),
-  'sending-530': sending('later', 31),
+  'sending-yes': sending('yes', 29),
+  'sending-530': sending('later', 36),
   'sending-600': sending('evenLater', 31),
   'sending-8': sending('fewer', 31),
   'sending-no': sending('cannot', 31),
+  'telling-yes': still({
+    lines: {
+      sam: line(
+        { name: 'telling', answer: 'yes', told: 'onCall' },
+        [...OPENING, kitchenNote('sam', 'yes'), endingOf('sam', 'yes', 'onCall')[0]],
+        33,
+      ),
+    },
+  }),
   telling: still({
     lines: {
       sam: line(
         { name: 'telling', answer: 'later', told: 'onCall' },
         [...OPENING, kitchenNote('sam', 'later'), endingOf('sam', 'later', 'onCall')[0]],
-        35,
+        40,
       ),
     },
   }),

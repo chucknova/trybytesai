@@ -103,6 +103,94 @@
   padding: 4px 10px;
 }
 
+/* A phone has room for two lines of chat, so the order is a slim row under it, and the link to pay
+   has its picture on the left. */
+.compact .chat__body--order .chat__messages {
+  padding-bottom: 8px;
+}
+
+.compact .order {
+  position: static;
+  flex: none;
+  gap: 8px;
+  height: 36px;
+  padding: 0 10px 0 14px;
+  border-width: 1px 0 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* The shortest phones only have room for what is being said. */
+@container chat (height < 130px) {
+  .compact .order {
+    display: none;
+  }
+}
+
+.compact .order__picture,
+.compact .order__when,
+.compact .order__label,
+.compact .order:not(.order--added) .order__total {
+  display: none;
+}
+
+.compact .order__text {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.compact .order__title {
+  font: 500 14px/20px var(--font-body);
+}
+
+.compact .order__tag {
+  padding: 0 6px;
+  border-radius: 6px;
+  font: 500 12.5px/20px var(--font-body);
+}
+
+.compact .order__amount {
+  font: 600 14px/20px var(--font-body);
+}
+
+.compact .order__box {
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  font-size: 12px;
+}
+
+.compact .order__check {
+  font-size: 13px;
+}
+
+.compact .pay-link {
+  flex-direction: row;
+  width: auto;
+  max-width: 86%;
+  margin-top: -3px;
+  border-radius: 14px 5px 5px 14px;
+}
+
+.compact .pay-link .dish {
+  flex: none;
+  width: 66px;
+  height: auto;
+}
+
+.compact .pay-link__text {
+  padding: 7px 12px 8px;
+}
+
+.compact .pay-link__title {
+  font: 600 14px/19px var(--font-body);
+}
+
+.compact .pay-link__detail {
+  font: 400 13px/18px var(--font-body);
+}
+
 .compact .controls {
   gap: 6px;
   height: 46px;

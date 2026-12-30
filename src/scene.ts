@@ -42,6 +42,15 @@ export interface ChatView {
   time: { timer: CallTimer } | { clock: KitchenClock };
   messages: ChatMessage[];
   typing: boolean;
+  /** Once they have asked for something the restaurant would charge for. */
+  order?: OrderView;
+}
+
+export interface OrderView {
+  order: PlacedOrder;
+  /** Only what is `added` counts. `none` is what the kitchen or the caller turned down. */
+  status: 'open' | 'added' | 'none';
+  tag: string;
 }
 
 export type BarView =
@@ -208,7 +217,29 @@ function chatOf(state: CallState, caller: CallerId): ChatView {
     time: isAboutTexts ? { clock: state.kitchen } : { timer },
     messages,
     typing,
+    order: orderOf(state, caller),
   };
+}
+
+/** The order on this call, and whether it counts yet. */
+function orderOf(state: CallState, caller: CallerId): OrderView | undefined {
+  const { about, firstName } = CALLERS[caller];
+  const { call, messages } = state.lines[caller]!;
+  if (about.kind !== 'order' || !messages.some(({ from }) => from === 'caller')) return undefined;
+  if (call.name === 'called') return { order: about.order, status: 'none', tag: 'No order' };
+  if (!('answer' in call)) {
+    return { order: about.order, status: 'open', tag: 'Not confirmed yet' };
+  }
+
+  const { button, order } = answerOf(caller, call.answer);
+  if (!order) return { order: about.order, status: 'none', tag: button };
+  if (call.told === 'link') return { order, status: 'added', tag: 'Kitchen saved it' };
+  if (call.answer === 'yes') return { order, status: 'added', tag: 'Kitchen said yes' };
+  // Something else was offered, so it is up to the caller.
+  const lastNote = messages.map(({ from }) => from).lastIndexOf('note');
+  return messages.slice(lastNote).some(({ from }) => from === 'caller')
+    ? { order, status: 'added', tag: `${firstName} said yes` }
+    : { order, status: 'open', tag: 'Kitchen offered this' };
 }
 
 function statusOf(state: CallState, caller: CallerId): ChatView['status'] {

@@ -21,7 +21,7 @@ const AROUND = { width: 32, height: 84 };
 export const COMPACT_FRAME = 24;
 const COMPACT_HEIGHT = { min: 356, max: 560 };
 /** What a phone needs around that screen: the caption, the chat, the controls and the footer. */
-const AROUND_COMPACT = 384;
+const AROUND_COMPACT = 392;
 
 const scaleFor = (size: typeof SIDE_SIZE, width: number, height: number) =>
   Math.min((width - AROUND.width) / size.width, (height - AROUND.height) / size.height);

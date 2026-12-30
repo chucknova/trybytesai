@@ -199,6 +199,47 @@ describe('answering on the call', () => {
   });
 });
 
+describe('the order on the call', () => {
+  const order = (player: Player) => player.chat?.order;
+
+  it('is there once Sam asks, and counts from the moment the kitchen says yes', () => {
+    const player = new Player().tap({ type: 'start' });
+    expect(order(player)).toBeUndefined();
+    player.until(isAt('waiting'));
+    expect(order(player)).toMatchObject({ status: 'open', order: { amount: 12 } });
+    player.tap(answer('yes')).wait(500);
+    expect(order(player)?.status).toBe('open'); // it can still be undone
+    player.until(isAt('telling'));
+    expect(order(player)).toMatchObject({ status: 'added', tag: 'Kitchen said yes' });
+  });
+
+  it('waits for Sam to agree to something else', () => {
+    const player = asked().tap(no()).tap(answer('fewer')).until(isAt('telling'));
+    expect(order(player)).toMatchObject({ status: 'open', order: { amount: 8 } });
+    player.until(isAt('answered'));
+    expect(order(player)).toMatchObject({ status: 'added', tag: 'Sam said yes' });
+  });
+
+  it('never counts when it was turned down', () => {
+    const player = asked().tap(no()).tap(answer('cannot')).until(isAt('answered'));
+    expect(order(player)?.status).toBe('none');
+    expect(player.state.lines.sam!.messages.some(({ from }) => from === 'link')).toBe(false);
+  });
+
+  it("isn't there for a question about allergies", () => {
+    const player = watch('allergy').until(isAt('waiting', 'maya'));
+    expect(order(player)).toBeUndefined();
+  });
+
+  it.each(['yes', 'later', 'fewer'] as const)('links to what was agreed on: %s', (id) => {
+    const player = asked();
+    if (id !== 'yes') player.tap(no());
+    player.tap(answer(id)).until(isAt('answered'));
+    const link = player.state.lines.sam!.messages.find(({ from }) => from === 'link');
+    expect(link?.order).toEqual(order(player)?.order);
+  });
+});
+
 describe('after the call', () => {
   const after = () => missed().tap(call()).wait(9_000).tap({ type: 'endCall' });
 
@@ -207,7 +248,7 @@ describe('after the call', () => {
     expect(player.missed).toEqual(['sam']);
     player.until(isAt('answered'));
     expect(player.missed).toEqual([]);
-    expect(player.texts.slice(-3)).toEqual([kitchenSaved.text, ...samEnds('yes', 'link')]);
+    expect(player.texts.slice(-4)).toEqual([kitchenSaved.text, ...samEnds('yes', 'link')]);
     expect(player.scene.tablet.bar).toMatchObject({ kind: 'saved', order: { amount: 12 } });
   });
 
@@ -342,7 +383,7 @@ describe('when the time runs out', () => {
     expect(texts).toContain(CHAT.askToHold.text);
     expect(player.scene.controls).toEqual([]);
     player.until(isAt('answered'));
-    expect(player.texts.slice(-2)).toEqual(samEnds('yes', 'onCall'));
+    expect(player.texts.slice(-3)).toEqual(samEnds('yes', 'onCall'));
   });
 
   it('asks Sam again after Undo only if he never heard the question', () => {
@@ -368,13 +409,13 @@ describe('when the time runs out', () => {
     expect(player.scene.tablet.card).toMatchObject({ screen: 'sending', told: 'byText' });
     expect(player.chat?.status).toBe('Text messages');
     player.until(isAt('answered'));
-    expect(player.texts.slice(-3)).toEqual(samEnds('later', 'byText'));
+    expect(player.texts.slice(-4)).toEqual(samEnds('later', 'byText'));
     expect(player.missed).toEqual([]);
   });
 
   it('never runs out while an answer is on its way', () => {
     const player = asked().wait(19_000).tap(answer('yes')).until(isAt('answered'));
-    expect(player.texts.slice(-2)).toEqual(samEnds('yes', 'onCall'));
+    expect(player.texts.slice(-3)).toEqual(samEnds('yes', 'onCall'));
   });
 });
 
@@ -410,7 +451,7 @@ describe('missed', () => {
     ]);
     expect(player.state.lines.sam!.timer.stoppedAt).toBe(player.now);
     player.until(isAt('answered'));
-    expect(player.texts.slice(-2)).toEqual(samEnds('yes', 'byText'));
+    expect(player.texts.slice(-3)).toEqual(samEnds('yes', 'byText'));
   });
 
   it.each(['board', 'missed'] as const)('calls Sam back from the %s', (page) => {
@@ -490,7 +531,7 @@ describe('missed', () => {
     expect(player.missed).toEqual(['sam']);
     player.wait(20_000);
     for (const id of ['nina', 'ben'] as const) {
-      expect(player.textsWith(id).slice(-2)).toEqual(textsOf(endingOf(id, 'yes', 'byText')));
+      expect(player.textsWith(id).slice(-3)).toEqual(textsOf(endingOf(id, 'yes', 'byText')));
     }
   });
 

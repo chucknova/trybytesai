@@ -38,6 +38,7 @@ export function useFocusFollowsScreen(
     lastPlace.current = place;
 
     const element = root.current!;
+    if (element.closest('[inert]')) return; // playing by itself in the case study
     const card = [...element.querySelectorAll<HTMLElement>('.call-card:not([inert])')].at(-1);
     // On a very short phone, the buttons must not be below the edge of the screen.
     if (card) {

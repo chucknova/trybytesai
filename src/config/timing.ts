@@ -22,6 +22,7 @@ export const TIMING = {
   typingMax: 1_100, // and before the longest
   typingPerCharacter: 14,
   aiPause: 900, // before the AI starts typing
+  linkPause: 350, // from the message to the link that belongs to it
   callerPause: 1_600, // before the caller answers
   nextQuestionPause: 4_000, // before the caller asks something else
   holdBeforeQuestion: 1_300, // from "One moment." to the question on the tablet
@@ -72,6 +73,8 @@ const FULL_MOTION = {
   bubbleRise: 8, // px
   bubbleFade: { duration: 0.16 },
   statusFade: { duration: 0.16 },
+  orderRise: 28, // px, the order on this call
+  orderTick: { type: 'spring', stiffness: 420, damping: 20 },
   captionFade: { duration: 0.2 },
 
   // The bars
@@ -93,6 +96,7 @@ const STILL: Partial<Motion> = {
   lineRise: 0,
   lineStagger: 0,
   bubbleRise: 0,
+  orderRise: 0,
   remindScale: 1,
   refill: 0,
 };
@@ -108,6 +112,20 @@ const reduced = (motion: Motion) =>
 
 export const MOTION: Motion = isReduced ? { ...reduced(FULL_MOTION), ...STILL } : FULL_MOTION;
 
+/** The case study's first screen: the question, a tap on "yes", and the tablet that comes out of it. */
+export const OPENING = {
+  fontWait: 400, // ms, the longest wait for the font. The page is already orange by then.
+  wordRise: { duration: 380, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
+  wordStagger: 45,
+  tapAt: 560,
+  tap: { duration: 200, easing: 'ease-out' },
+  growAt: 680,
+  grow: { duration: 620, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
+  restAt: 900, // everything else fades in
+  rest: { duration: 320, easing: 'ease-out' },
+  reduced: { duration: 120, easing: 'linear' },
+} as const;
+
 /** Every sound. Times in seconds, pitches in Hz, volumes from 0 to 1. */
 export const SOUND = {
   chimeNotes: [880, 1175],
@@ -119,4 +137,22 @@ export const SOUND = {
   savedTo: 880,
   savedLength: 0.7,
   savedVolume: 0.13,
+} as const;
+
+/** The fingertip in the case study. The next screen comes while it lifts off. */
+export const TAP = {
+  length: 1_150,
+  /** From the start of the tap to the next screen. */
+  answersAfter: 1_050,
+  /** On the first screen, a finger shows where to tap until someone does. */
+  hintAfter: 2_600,
+  hintEvery: 5_200,
+  hints: 3,
+} as const;
+
+/** The parts of the case study, the first time they are scrolled to. */
+export const REVEAL = {
+  rise: 28, // px
+  transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] },
+  stagger: 0.09,
 } as const;

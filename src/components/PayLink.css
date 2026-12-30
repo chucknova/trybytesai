@@ -1,0 +1,34 @@
+/* Sits right under the message it belongs to. */
+.pay-link {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-self: flex-end;
+  width: 286px;
+  margin-top: -5px;
+  overflow: hidden;
+  border-radius: 20px 6px 6px 20px;
+  background: #ebebeb;
+}
+
+.pay-link .dish {
+  display: block;
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+}
+
+.pay-link__text {
+  display: grid;
+  gap: 1px;
+  padding: 10px 16px 12px;
+}
+
+.pay-link__title {
+  font: 600 18px/23px var(--font-body);
+}
+
+.pay-link__detail {
+  color: #5c5c5c;
+  font: 400 16px/21px var(--font-body);
+}
