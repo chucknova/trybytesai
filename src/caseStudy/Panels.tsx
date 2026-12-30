@@ -11,17 +11,17 @@ import { SECTIONS } from './content';
 import { Label } from './Label';
 import { Reveal } from './Reveal';
 
-/** Why the tablet exists. Everything here is from Figma, word for word. */
+/** Why the tablet exists. From Figma, word for word, except what the AI can't decide. */
 
 const KNOWS = [
   'How much a lamb platter costs',
   'When the restaurant is open',
   'How pickup and delivery work',
 ];
-const ONLY_THE_KITCHEN = [
-  'How many orders Friday already has',
-  'How much lamb is left',
-  'Who is working that day',
+const KITCHEN_DECIDES = [
+  'Can we fit 12 more with 9 already booked?',
+  'Is there enough lamb?',
+  'Are enough people working?',
 ];
 
 export const Problem = () => (
@@ -55,9 +55,9 @@ export const Problem = () => (
         </figure>
       </Reveal>
       <Reveal className="floating unknown" index={2}>
-        <h3>What only the kitchen knows</h3>
+        <h3>What the AI can't decide alone</h3>
         <ul>
-          {ONLY_THE_KITCHEN.map((fact, index) => (
+          {KITCHEN_DECIDES.map((fact, index) => (
             <Reveal as="li" key={fact} index={4 + index * 2}>
               {fact}
             </Reveal>

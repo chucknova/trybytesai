@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { DEMO } from '../data/stories';
 import { COVER, SECTIONS } from './content';
 
 const LINKS = Object.values(SECTIONS);
@@ -81,7 +82,7 @@ export function Menu() {
           </li>
         ))}
       </ul>
-      <a className="menu__demo" href="/">
+      <a className="menu__demo" href={DEMO}>
         Open the demo
       </a>
     </nav>

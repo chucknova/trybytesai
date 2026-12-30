@@ -12,7 +12,7 @@ import { domAnimation, LazyMotion, MotionConfig } from 'motion/react';
 import { Fragment, useEffect, type ReactNode } from 'react';
 import { TwoTone } from '../components/Caption';
 import type { Caption } from '../data/captions';
-import { linkTo, type Story } from '../data/stories';
+import { DEMO, linkTo, type Story } from '../data/stories';
 import { isReduced } from '../motion/reduced';
 import {
   BASIC_FLOWS,
@@ -89,7 +89,7 @@ function Cover() {
             <span className="cover__word">
               <span className="cover__tap">{word}</span>
             </span>{' '}
-            {index === 2 && <br className="cover__break" />}
+            {word === 'phone' && <br />}
           </Fragment>
         ))}
       </h1>
@@ -223,7 +223,7 @@ const Ending = () => (
         <Portfolio />
         <p className="ending__note">{COVER.note}</p>
       </div>
-      <Button href="/" light>
+      <Button href={DEMO} light>
         Open the demo
       </Button>
     </div>

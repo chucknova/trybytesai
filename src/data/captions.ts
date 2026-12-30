@@ -114,7 +114,7 @@ export const CAPTIONS = {
   },
   nothingMissed: {
     heading: ['Everyone has', 'an answer.'],
-    body: 'When the list is empty, the tablet says so, and the shift lead can go back to cooking.',
+    body: 'When the list is empty, the tablet says so, and the shift lead can go back to the orders.',
   },
 } satisfies Record<string, Caption>;
 

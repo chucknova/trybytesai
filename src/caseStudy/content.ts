@@ -7,10 +7,10 @@ import { SCENES, type SceneId } from '../stills/scenes';
 export const COVER = {
   name: 'One-tap kitchen answers',
   /** The hook. Not in Figma, where the name is the title. The last word is what gets tapped. */
-  question: ['Why', 'stop', 'cooking', 'just', 'to', 'say', 'yes?'],
+  question: ['Why', 'pick', 'up', 'the', 'phone', 'just', 'to', 'say', 'yes?'],
   /** Not in Figma, which doesn't say what the AI gets stuck on. */
   answer:
-    'The AI on the phone gets stuck when a caller asks what only the kitchen knows, like how much lamb is left. Today, someone has to stop and pick up the phone, or call back later. Here, they tap Yes, and the AI tells the caller.',
+    "The AI on the phone can take a normal order. But when an order may be too big or too soon for the kitchen, like 12 lamb platters for Friday at 5, it can't say yes by itself. Today, someone has to take over the call, or call back later. Here, the AI asks the kitchen on a tablet, and one tap gives the customer an answer.",
   by: 'Designed by Temiloluwa',
   portfolio: 'temiloluwauiux.vercel.app',
   note: 'My own concept for Bytes AI, not an official project. The restaurant, callers and prices are made up.',
@@ -61,7 +61,7 @@ export const SECTIONS = {
     id: 'why',
     menu: 'Why',
     heading: ["The AI can't answer", 'every question.'],
-    body: "Sam calls a restaurant called Cedar Grill, and the AI picks up. It knows the menu, but it can't see how busy the kitchen will be on Friday.",
+    body: "Sam calls a restaurant called Cedar Grill, and the AI picks up. It knows the menu, but it can't tell if the kitchen can handle an order this big on Friday.",
   },
   happy: {
     id: 'happy-path',

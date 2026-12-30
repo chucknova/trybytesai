@@ -80,7 +80,7 @@ ol {
 }
 
 .menu--floating {
-  width: min(94rem, 100vw - 24px);
+  width: min(max(94rem, 920px), 100vw - 24px);
   padding: 0 8px 0 24px;
   background: rgb(255 255 255 / 0.94);
   box-shadow: var(--shadow-floating);
@@ -229,7 +229,7 @@ ol {
   position: relative;
   display: grid;
   justify-items: center;
-  padding: 18.4rem 0 0;
+  padding: 15.6rem 0 0;
   color: #fff;
   text-align: center;
 }
@@ -305,7 +305,7 @@ ol {
 }
 
 .cover__question {
-  font: 500 10.4rem/1 var(--font-page);
+  font: 500 min(10.4rem, 9.1vw) / 1 var(--font-page);
   letter-spacing: -0.045em;
 }
 
@@ -315,7 +315,7 @@ ol {
 }
 
 .cover__answer {
-  width: min(70rem, 100% - 2 * max(20px, 5vw));
+  width: min(82rem, 100% - 2 * max(20px, 5vw));
   margin-top: 2.8rem;
   font-size: max(2rem, 16px);
   text-wrap: pretty;
@@ -339,7 +339,7 @@ ol {
   z-index: 1;
   width: var(--page);
   aspect-ratio: 1270 / 910;
-  margin-top: 7.2rem;
+  margin-top: 5.6rem;
   text-align: left;
 }
 
@@ -366,10 +366,6 @@ ol {
   .cover__question {
     padding: 0 20px;
     font-size: min(13.4vw, 60px);
-  }
-
-  .cover__break {
-    display: none;
   }
 
   .cover__answer {

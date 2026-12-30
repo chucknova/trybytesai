@@ -7,6 +7,7 @@ import {
   type MouseEvent,
   type ReactNode,
 } from 'react';
+import { CASE_STUDY } from '../data/stories';
 import type { Act } from '../flow/useCall';
 import { useFullScreen } from '../hooks/useFullScreen';
 import { useShortcuts } from '../hooks/useShortcuts';
@@ -57,7 +58,7 @@ export function Stage({ scene, act }: StageProps) {
             <p className="page__note">
               My own concept for Bytes AI, not an official project. The restaurant, callers and
               prices are made up.{' '}
-              <a className="page__link" href="/case-study/">
+              <a className="page__link" href={CASE_STUDY}>
                 Read the case study
               </a>
             </p>

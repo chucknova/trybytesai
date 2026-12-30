@@ -3,8 +3,12 @@ export type Story = 'call' | 'nobodyTaps' | 'allergy' | 'twoCalls' | 'alerts';
 
 const STORIES: Story[] = ['call', 'nobodyTaps', 'allergy', 'twoCalls', 'alerts'];
 
+/** The case study is the main page, and the demo is next to it. */
+export const CASE_STUDY = '/';
+export const DEMO = '/demo/';
+
 /** The demo opened at one story, for the case study's Try it buttons. */
-export const linkTo = (story: Story) => `/?story=${story}`;
+export const linkTo = (story: Story) => `${DEMO}?story=${story}`;
 
 /** The story in the address, if there is one. */
 export function storyFrom(search: string): Story | undefined {
