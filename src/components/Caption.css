@@ -1,0 +1,22 @@
+.caption {
+  display: grid;
+  gap: 24px;
+}
+
+.caption__title {
+  font: var(--type-caption-title);
+  letter-spacing: -0.02em;
+}
+
+.caption__soft {
+  display: inline-block; /* moves to the next line whole */
+  color: var(--heading-soft);
+}
+
+.caption__soft--long {
+  display: inline;
+}
+
+.caption__body {
+  font: var(--type-caption-body);
+}

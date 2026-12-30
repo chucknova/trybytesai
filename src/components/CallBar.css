@@ -1,0 +1,59 @@
+.call-bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 18px;
+  height: var(--talking-bar);
+  padding: 0 28px 0 24px;
+  border-top: 1px solid var(--border);
+  background: var(--card);
+}
+
+.call-bar__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--dark);
+  color: var(--text-on-dark);
+}
+
+.call-bar__text {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+}
+
+.call-bar__title,
+.call-bar__value {
+  font: var(--type-bar-title);
+  font-feature-settings: 'liga'; /* see .ticket__items */
+  letter-spacing: -0.005em;
+}
+
+.call-bar__value {
+  font-variant-numeric: tabular-nums;
+}
+
+.call-bar__detail {
+  font: var(--type-body);
+}
+
+.call-bar--saved {
+  height: var(--saved-bar);
+  background: var(--success-bg);
+}
+
+.drawn-check {
+  fill: none;
+  stroke: var(--text-success);
+  stroke-width: 16;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.call-bar--saved .call-bar__icon {
+  background: var(--text-success);
+}

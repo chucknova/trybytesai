@@ -1,0 +1,30 @@
+.missed-answers {
+  /* At least 56px on the glass, however far the tablet is scaled down. */
+  --button-height: max(88px, 56px / var(--scale, 1));
+  --button-face: var(--card);
+
+  display: flex;
+  flex: none;
+  gap: 14px;
+}
+
+.missed-answers--missed {
+  --button-height: max(104px, 56px / var(--scale, 1));
+  --button-face: var(--soft);
+}
+
+.missed-answers--undo {
+  --button-face: var(--card);
+}
+
+.missed-answers--options {
+  --button-height: max(84px, 56px / var(--scale, 1));
+
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  gap: 12px;
+}
+
+.missed-answers--options .small-button {
+  width: 216px;
+}

@@ -1,0 +1,47 @@
+.ticket {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 20px 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  background: var(--card);
+  box-shadow: var(--shadow-soft);
+}
+
+.ticket__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.ticket__title {
+  font: var(--type-ticket-title);
+}
+
+.ticket__number {
+  color: var(--text-muted);
+  font: var(--type-label);
+}
+
+.ticket__items {
+  flex: 1;
+  font: var(--type-ticket-items);
+  letter-spacing: -0.005em;
+  font-feature-settings: 'liga'; /* letter-spacing turns off the joined "tt" that Figma keeps */
+}
+
+.chip {
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-chip);
+  background: var(--soft);
+  font: var(--type-label);
+}
+
+.chip--warning {
+  background: var(--warning-bg);
+  color: var(--text-warning);
+}

@@ -1,0 +1,694 @@
+/*
+ * The phone layout. Everything keeps its place and meaning from Figma, at sizes that work without
+ * scaling: Yes and No are never less than 56px tall.
+ */
+.compact {
+  --r-chip: 7px;
+  --r-card: 12px;
+  --r-button: 16px;
+  --r-panel: 14px;
+
+  --type-button-large: 700 30px/1 var(--font-display);
+  --type-missed-question: 700 27px/28px var(--font-display);
+  --type-button-small: 700 25px/1 var(--font-display);
+  --type-ticket-title: 700 21px/22px var(--font-display);
+  --type-status: 600 16px/20px var(--font-body);
+  --type-ticket-items: 500 13px/18px var(--font-body);
+  --type-bar-title: 600 15px/19px var(--font-body);
+  --type-body: 400 14px/19px var(--font-body);
+  --type-body-strong: 500 14px/19px var(--font-body);
+  --type-caption-title: 600 22px/25px var(--font-body);
+  --type-caption-body: 400 14px/19px var(--font-body);
+  --type-label: 500 12px/16px var(--font-body);
+}
+
+/* Beside the tablet */
+
+.compact .caption {
+  gap: 4px;
+}
+
+/* Always three lines, so the tablet never moves when the text changes. */
+.compact .caption__body {
+  min-height: 57px;
+}
+
+@media (max-height: 739px) {
+  .compact .caption__body {
+    display: none;
+  }
+
+  .stage--phone .stage__call {
+    grid-template-rows: minmax(120px, 1fr) auto;
+  }
+}
+
+.compact .chat {
+  display: grid;
+  margin: 0;
+  padding: 3px;
+  border-radius: 19px;
+}
+
+.compact .chat__card {
+  height: 0;
+  min-height: 100%;
+  border-radius: 16px;
+}
+
+.compact .chat__header {
+  gap: 9px;
+  height: 46px;
+  padding: 0 14px;
+}
+
+.compact .chat__avatar {
+  width: 30px;
+  height: 30px;
+  font: var(--type-label);
+}
+
+.compact .chat__messages {
+  gap: 6px;
+  padding: 10px 12px 12px;
+}
+
+.compact .bubble {
+  max-width: 82%;
+  padding: 7px 12px 8px;
+  border-radius: 14px;
+}
+
+.compact .bubble--ai {
+  border-bottom-right-radius: 5px;
+}
+
+.compact .bubble--caller {
+  border-bottom-left-radius: 5px;
+}
+
+.compact .bubble--typing {
+  gap: 5px;
+  width: 56px;
+  height: 34px;
+  padding: 0 14px;
+}
+
+.compact .bubble__dot {
+  width: 6px;
+  height: 6px;
+}
+
+.compact .chat-note {
+  padding: 4px 10px;
+}
+
+.compact .controls {
+  gap: 6px;
+  height: 46px;
+}
+
+.compact .control {
+  flex: 1 1 auto;
+  padding: 0 8px;
+  font-size: 13px;
+}
+
+.compact .control--start {
+  font: 500 16px/1 var(--font-body);
+}
+
+.compact .week {
+  gap: 2px;
+  padding: 8px 14px 10px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.compact .week__row {
+  height: auto;
+}
+
+.compact .week__answer {
+  padding: 2px 8px;
+}
+
+@media (max-height: 739px) {
+  .compact .week {
+    gap: 0;
+    padding-block: 6px;
+  }
+
+  .compact .week__row {
+    line-height: 16px;
+  }
+
+  .compact .week__answer {
+    padding-block: 1px;
+  }
+}
+
+.compact .cases__title {
+  margin: 10px 0 6px;
+}
+
+.compact .cases {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.compact .control--case {
+  height: 46px;
+  padding: 0 10px;
+  line-height: 16px;
+  white-space: normal;
+}
+
+/* The device */
+
+.tablet--compact {
+  width: auto;
+  height: auto;
+  padding: 2px;
+  border-radius: 28px;
+  box-shadow:
+    inset 0 0 1px rgb(255 255 255 / 0.28),
+    0 2px 4px rgb(36 20 10 / 0.16),
+    0 10px 20px rgb(36 20 10 / 0.2);
+}
+
+.tablet--compact .tablet__button,
+.tablet--compact .tablet__camera {
+  display: none;
+}
+
+.tablet--compact .tablet__bezel {
+  width: auto;
+  height: auto;
+  padding: 10px;
+  border-radius: 26px;
+}
+
+/* The orders */
+
+.compact .top-bar {
+  gap: 9px;
+  height: 52px;
+  padding: 0 12px;
+}
+
+.compact .top-bar > svg {
+  display: none;
+}
+
+.compact .top-bar__text {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+}
+
+.compact .top-bar__count {
+  font: var(--type-label);
+}
+
+.compact .top-bar__button {
+  gap: 7px;
+  height: 36px;
+  padding: 0 13px 0 11px;
+}
+
+.compact .top-bar__button::after {
+  inset: -10px -8px;
+}
+
+.compact .top-bar__dot {
+  width: 8px;
+  height: 8px;
+}
+
+.compact .board__tickets {
+  grid-template-rows: none;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 9px;
+  padding: 10px 12px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.compact .ticket {
+  gap: 6px;
+  padding: 10px 11px;
+}
+
+/* The titles need the whole width, so the number moves down beside the label. */
+.compact .ticket {
+  position: relative;
+}
+
+.compact .ticket__title {
+  white-space: nowrap;
+}
+
+.compact .ticket__number {
+  position: absolute;
+  right: 11px;
+  bottom: 14px;
+}
+
+.compact .chip {
+  padding: 3px 8px;
+}
+
+/* The bars */
+
+.compact .call-bar {
+  gap: 11px;
+  padding: 0 14px 0 12px;
+}
+
+.compact .call-bar__detail {
+  font-size: 13px;
+  line-height: 17px;
+}
+
+.compact .call-bar__icon {
+  width: 38px;
+  height: 38px;
+}
+
+.compact .call-bar__icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.compact .missed-bar {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 11px;
+  align-content: center;
+  padding: 0 12px;
+}
+
+.compact .missed-bar__icon {
+  width: 38px;
+  height: 38px;
+}
+
+.compact .missed-bar__icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.compact .missed-bar__text {
+  gap: 0;
+}
+
+.compact .missed-answers {
+  --button-height: 60px;
+
+  grid-column: 1 / -1;
+  gap: 8px;
+}
+
+.compact .small-button {
+  flex: 1;
+  width: auto;
+  border-radius: 14px;
+}
+
+.compact .small-button--primary {
+  flex: 1.5;
+}
+
+/* The Missed list */
+
+.compact .missed-list__body {
+  min-height: 0;
+  padding: 10px 12px 12px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.compact .missed-list__hint {
+  font: var(--type-label);
+}
+
+.compact .missed-list__rows {
+  margin-top: 8px;
+}
+
+/* What else could work, two by two. */
+.compact .missed-answers--options {
+  --button-height: 56px;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.compact .missed-answers--options .small-button {
+  width: auto;
+}
+
+.compact .missed-row__check {
+  display: none;
+}
+
+.compact .missed-row__content {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 13px;
+}
+
+.compact .missed-row__text {
+  flex: none;
+  gap: 1px;
+}
+
+.compact .missed-row__who {
+  gap: 8px;
+}
+
+.compact .missed-list__empty {
+  gap: 12px;
+}
+
+.compact .missed-list__check {
+  width: 64px;
+  height: 64px;
+}
+
+.compact .missed-list__check svg {
+  width: 34px;
+  height: 34px;
+}
+
+.compact .missed-list__nothing {
+  font-size: 47px;
+}
+
+.compact .missed-list__back {
+  width: 220px;
+  height: 68px;
+}
+
+/* The cards */
+
+.compact .call-card__card {
+  gap: 10px;
+  padding: 20px;
+}
+
+.compact .call-card--ask .call-card__card {
+  padding: 0;
+}
+
+.compact .call-card__content {
+  gap: 9px;
+}
+
+.compact .call-card--waiting .call-card__content {
+  padding: 13px 14px 14px;
+}
+
+.compact .call-card--panel .call-card__card {
+  top: var(--panel-height);
+  right: 0;
+}
+
+.compact .call-card--panel .call-card__content {
+  padding: 10px 20px 14px;
+}
+
+.compact .call-card__status {
+  gap: 10px;
+  height: 36px;
+}
+
+.compact .call-card__icon {
+  width: 34px;
+  height: 34px;
+}
+
+.compact .call-card__icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Who is waiting, and the time left on the line under it. */
+.compact .call-card--long-status .call-card__status,
+.compact .call-card--ask .call-card__status {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0 10px;
+}
+
+/* With someone else waiting too, their name goes on the second line. */
+.compact .call-card__status:has(.next-caller) {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 0 10px;
+}
+
+.compact .call-card__status .next-caller {
+  grid-row: 2;
+  grid-column: 2;
+  justify-self: start;
+}
+
+.compact .call-card--waiting .call-card__status .next-caller {
+  grid-column: 3;
+}
+
+.compact .call-card--waiting .call-card__status:has(.next-caller) .call-card__who {
+  grid-column: 2 / -1;
+}
+
+.compact .call-card--long-status .call-card__icon,
+.compact .call-card__status:has(.next-caller) .call-card__icon,
+.compact .call-card--ask .call-card__icon {
+  grid-row: 1 / 3;
+}
+
+.compact .call-card--long-status .call-card__aside,
+.compact .call-card--ask .call-card__aside {
+  font-weight: 500;
+}
+
+.compact .call-card--ask .call-card__aside:empty {
+  display: none;
+}
+
+.compact .call-card__status:has(.call-card__aside:empty) .call-card__who,
+.compact .call-card--panel .call-card__status:not(:has(.next-caller)) .call-card__who {
+  grid-row: 1 / 3;
+}
+
+/* The big timer slides in over their place, so there is nothing to fade. */
+.compact .call-card--panel .call-card__aside,
+.compact .call-card--panel .call-card__time-bar {
+  right: 20px;
+  left: 20px;
+  transition: none;
+}
+
+.compact .call-card__time-bar {
+  height: 7px;
+}
+
+.compact .call-card__question {
+  gap: 9px;
+}
+
+.compact .call-card__fact {
+  font-size: 15px;
+}
+
+.compact .call-card__fact,
+.compact .call-card__fact-line {
+  gap: 7px;
+}
+
+.compact .call-card__fact svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+
+.compact .call-card__answers {
+  gap: 9px;
+}
+
+.compact .answer-row {
+  gap: 9px;
+  height: 68px;
+}
+
+.compact .answer-row--option {
+  height: 60px;
+}
+
+.compact .kitchen-button--fixed {
+  flex: 1.95 1 0;
+  width: auto;
+  font-size: 25px;
+}
+
+.compact .answer-row--question.answer-row--split {
+  height: 121px;
+}
+
+.compact .answer-column {
+  flex: 1.95 1 0;
+  gap: 9px;
+  width: auto;
+}
+
+/* Longer answers: the main one gets a line of its own. */
+.compact .answer-row--stack {
+  flex-wrap: wrap;
+  height: auto;
+}
+
+.compact .answer-row--stack .kitchen-button {
+  flex-basis: 40%;
+  height: 60px;
+}
+
+.compact .answer-row--stack .kitchen-button--primary {
+  flex-basis: 100%;
+}
+
+.compact .next-caller {
+  gap: 6px;
+  height: 22px;
+  padding: 0 9px;
+  font: var(--type-label);
+}
+
+.compact .next-caller__dot {
+  width: 8px;
+  height: 8px;
+}
+
+.compact .call-card__fact:has(.evidence) {
+  flex-wrap: wrap;
+}
+
+.compact .evidence {
+  gap: 2px;
+}
+
+.compact .undo-line {
+  right: 18px;
+  bottom: 9px;
+  left: 18px;
+  height: 3px;
+}
+
+/* The big timer: a strip above the question */
+
+.compact .timer-panel {
+  flex-direction: row;
+  gap: 16px;
+}
+
+.compact .timer-panel__svg {
+  width: calc(var(--panel-height) - 16px);
+  height: calc(var(--panel-height) - 16px);
+}
+
+.compact .timer-panel__number {
+  margin-top: -2px;
+  font-size: 40px;
+}
+
+.compact .timer-panel__label {
+  font: 600 24px/27px var(--font-body);
+  text-align: left;
+}
+
+/* The narrowest phones */
+
+@media (max-width: 384px) {
+  .compact {
+    --type-missed-question: 700 24px/26px var(--font-display);
+    --type-status: 600 14px/18px var(--font-body);
+    --type-bar-title: 600 14px/18px var(--font-body);
+    --type-label: 500 11px/15px var(--font-body);
+  }
+
+  .compact .chip {
+    padding: 3px 6px;
+  }
+
+  .compact .top-bar {
+    gap: 7px;
+    padding: 0 10px;
+  }
+
+  .compact .top-bar__button {
+    padding: 0 10px;
+    font-size: 13px;
+  }
+
+  .compact .kitchen-button--fixed {
+    font-size: 23px;
+  }
+
+  .compact .kitchen-button--small {
+    font-size: 21px;
+  }
+
+  .compact .call-card__fact {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 340px) {
+  .compact {
+    --type-missed-question: 700 21px/24px var(--font-display);
+    --type-status: 600 13px/17px var(--font-body);
+    --type-button-small: 700 21px/1 var(--font-display);
+  }
+
+  .compact .top-bar__count {
+    display: none;
+  }
+
+  .compact .top-bar__button {
+    font-size: 12px;
+  }
+
+  .compact .ticket__number {
+    display: none;
+  }
+
+  .compact .kitchen-button--fixed {
+    font-size: 20px;
+  }
+
+  .compact .kitchen-button--small {
+    font-size: 18px;
+  }
+
+  .compact .call-card__who {
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .compact .call-card__icon {
+    width: 28px;
+    height: 28px;
+  }
+
+  .compact .headline {
+    letter-spacing: -0.025em;
+  }
+
+  .compact .call-card__fact {
+    font-size: 13px;
+  }
+}

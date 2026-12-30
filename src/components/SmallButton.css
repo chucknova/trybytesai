@@ -1,0 +1,40 @@
+.small-button {
+  display: grid;
+  isolation: isolate;
+  place-items: center;
+  width: 120px;
+  height: var(--button-height);
+  border: 0;
+  border-radius: 20px;
+  background: none;
+  color: var(--text);
+  font: var(--type-button-small);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.small-button__face {
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid var(--line);
+  border-radius: inherit;
+  background: var(--button-face);
+  box-shadow: var(--shadow-button-contact);
+}
+
+.small-button__label {
+  position: relative;
+}
+
+.small-button--wide {
+  width: 212px;
+}
+
+.small-button--primary {
+  color: var(--text-on-dark);
+}
+
+.small-button--primary .small-button__face {
+  border-color: var(--line-on-dark);
+  background: var(--dark);
+}

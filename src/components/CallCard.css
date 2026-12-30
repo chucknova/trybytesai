@@ -1,0 +1,293 @@
+/* The layers that cover the board. The ask card is at the bottom, so answers grow over it. */
+.call-card {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.call-card--grow {
+  z-index: 2;
+}
+
+.call-card[inert] {
+  pointer-events: none;
+}
+
+.call-card__card {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 54px 64px 60px;
+}
+
+.call-card--ask .call-card__card {
+  display: block;
+  padding: 0;
+  background: var(--card);
+}
+
+.call-card--waiting .call-card__card {
+  inset: var(--edge);
+  border-radius: var(--r-panel);
+}
+
+.call-card--panel .call-card__card {
+  right: var(--panel-width);
+}
+
+.call-card__content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  height: 100%;
+}
+
+.call-card--waiting .call-card__content {
+  padding: 35px 45px 41px;
+}
+
+.call-card--panel .call-card__content {
+  padding: 44px 40px 48px 48px;
+}
+
+.call-card__base,
+.call-card__backdrop {
+  position: absolute;
+  inset: 0;
+}
+
+.call-card__backdrop {
+  background: var(--card);
+}
+
+/* The orange around the card. Its hole is cut in AskCard. */
+.call-card__edge {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(137.04deg, var(--waiting));
+  pointer-events: none;
+}
+
+.call-card__panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: var(--panel-width);
+  height: var(--panel-height);
+}
+
+.call-card__fold {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: var(--missed-bar);
+  background: linear-gradient(
+    171.6deg,
+    var(--waiting)
+  ); /* looks like the panel's when stretched to its shape */
+  transform-origin: 0 0;
+  visibility: hidden;
+}
+
+.call-card__fold-tint {
+  position: absolute;
+  inset: 0;
+  background: var(--warning-bg);
+}
+
+/* The tapped button, on its way to being the whole card. */
+.grow__sheet {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--card);
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.grow__tint {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.grow__label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font: var(--type-question);
+  white-space: nowrap;
+  opacity: 0;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+
+.undo-line {
+  position: absolute;
+  right: 40px;
+  bottom: 20px;
+  left: 40px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--text);
+  transform-origin: 0 50%;
+}
+
+.call-card__status {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 16px;
+  height: 56px;
+}
+
+.call-card__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--dark);
+  color: var(--text-on-dark);
+}
+
+.call-card__who,
+.call-card__aside,
+.call-card__fact {
+  font: var(--type-status);
+  font-feature-settings: 'liga'; /* see .ticket__items */
+  letter-spacing: -0.01em;
+}
+
+.call-card__who {
+  flex: 1;
+}
+
+.call-card__aside {
+  font-variant-numeric: tabular-nums;
+}
+
+/* The caller has hung up while someone was choosing, so there is no time to show. */
+.call-card__time-bar--gone {
+  opacity: 0;
+}
+
+/* While the panel shows the time, the count and the bar wait here, invisible. */
+.call-card--ask .call-card__aside,
+.call-card--ask .call-card__time-bar {
+  transition: opacity 160ms;
+}
+
+.call-card--panel .call-card__aside,
+.call-card--panel .call-card__time-bar {
+  position: absolute;
+  right: 40px;
+  opacity: 0;
+}
+
+.call-card--panel .call-card__time-bar {
+  top: 120px;
+  left: 48px;
+}
+
+.call-card__time-bar {
+  flex: none;
+  height: 12px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--accent-soft);
+}
+
+.call-card__time-left {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+}
+
+.call-card__question {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 34px;
+  justify-content: center;
+  min-height: 0;
+}
+
+.call-card__fact,
+.call-card__fact-line {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.call-card__answers {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.answer-row {
+  display: flex;
+  gap: 16px;
+  height: 152px;
+}
+
+.answer-row--question {
+  height: 168px;
+}
+
+/* An allergy question: Yes and No, and the two ways to answer later. */
+.answer-column {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 12px;
+  width: 300px;
+}
+
+/* A new caller's question. A late tap for the last one must not count. */
+.call-card--ask .call-card__answers {
+  transition: opacity 160ms;
+}
+
+.call-card__answers--locked {
+  opacity: 0.35;
+}
+
+.next-caller {
+  display: flex;
+  flex: none;
+  gap: 12px;
+  align-items: center;
+  height: 53px;
+  padding: 0 20px 0 18px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--soft);
+  font: var(--type-bar-title);
+  font-feature-settings: 'liga'; /* see .ticket__items */
+}
+
+.next-caller__dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* One check for every time the kitchen said yes. */
+.evidence {
+  display: flex;
+  gap: 6px;
+  color: var(--text-success);
+}
+
+.answer-row--option {
+  height: 140px;
+}

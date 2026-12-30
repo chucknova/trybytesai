@@ -1,0 +1,22 @@
+.tablet-root {
+  position: relative;
+  height: 100%;
+}
+
+.tablet-board {
+  height: 100%;
+}
+
+.tablet-dim {
+  position: absolute;
+  inset: 0;
+  background: var(--dark);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Covers the board, and is itself covered by the cards. */
+.tablet-list {
+  position: absolute;
+  inset: 0;
+}

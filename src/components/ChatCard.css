@@ -1,0 +1,213 @@
+/* The glass edge sits outside the 470 x 436 card, as in Figma. */
+.chat {
+  margin: -6px;
+  padding: 6px;
+  border-radius: 30px;
+  background: var(--glass);
+  box-shadow: var(--shadow-card);
+}
+
+.chat__card {
+  display: flex;
+  flex-direction: column;
+  height: 436px;
+  overflow: hidden;
+  border-radius: 24px;
+  background: var(--card);
+}
+
+.chat__view {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.chat__empty {
+  margin: auto;
+  font: var(--type-body-strong);
+}
+
+.chat__header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 14px;
+  height: 84px;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.chat__avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  font: var(--type-body-strong);
+}
+
+.chat__who {
+  flex: 1;
+}
+
+.chat__name,
+.chat__time {
+  font: var(--type-body-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+.chat__status {
+  display: grid;
+  color: var(--text-muted);
+  font: var(--type-label);
+}
+
+.chat__status > * {
+  grid-area: 1 / 1;
+}
+
+/* Reversed, so the browser itself keeps the newest message in view. */
+.chat__scroll {
+  display: flex;
+  flex: 1;
+  flex-direction: column-reverse;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.chat__messages {
+  position: relative;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 20px 20px;
+}
+
+.bubble {
+  position: relative;
+  flex: none;
+  max-width: 354px;
+  padding: 12px 19px 14px;
+  border-radius: 20px;
+  font: var(--type-body);
+}
+
+.bubble--ai {
+  align-self: flex-end;
+  border-bottom-right-radius: 6px;
+  color: var(--text-on-dark);
+}
+
+.bubble--caller {
+  align-self: flex-start;
+  border-bottom-left-radius: 6px;
+}
+
+/* Its own layer, so it can grow without stretching the text. */
+.bubble__face {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--line);
+  border-radius: inherit;
+  background: var(--soft);
+  transform-origin: 0 0;
+}
+
+.bubble--ai .bubble__face {
+  border-color: var(--line-on-dark);
+  background: var(--chat-ai);
+}
+
+.bubble__text,
+.bubble__dot {
+  position: relative;
+}
+
+.bubble--typing {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 86px;
+  height: 52px;
+  padding: 0 21px;
+}
+
+.bubble__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--text-on-dark);
+  animation: typing 1s ease-in-out infinite;
+}
+
+@keyframes typing {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bubble__dot {
+    animation: none;
+  }
+}
+
+.bubble__dot:nth-child(3) {
+  animation-delay: -0.75s;
+}
+
+.bubble__dot:nth-child(4) {
+  animation-delay: -0.5s;
+}
+
+.chat-note {
+  flex: none;
+  align-self: center;
+  padding: 7px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--success-bg);
+  color: var(--text-success);
+  font: var(--type-label);
+}
+
+.chat-note--waiting {
+  background: var(--warning-bg);
+  color: var(--text-warning);
+}
+
+/* The answers the kitchen gave to one question, instead of a call. */
+.week {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 0;
+  padding: 16px 20px 20px;
+}
+
+.week__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 37px;
+  font: var(--type-body);
+}
+
+.week__answer {
+  padding: 7px 12px;
+  border-radius: var(--r-chip);
+  background: var(--success-bg);
+  color: var(--text-success);
+  font: var(--type-label);
+}

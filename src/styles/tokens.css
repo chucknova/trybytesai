@@ -1,0 +1,67 @@
+:root {
+  --text: #1b1b1b;
+  --text-muted: #6b6b6b;
+  --text-on-dark: #ffffff;
+  --text-warning: #8a4b14;
+  --text-success: #17693a;
+  --heading-soft: #736c66;
+
+  --board: #e9e3dd;
+  --card: #ffffff;
+  --canvas: #fbfaf9;
+  --soft: #f4f4f4;
+  --dark: #111111;
+  --chat-ai: #1a66e0; /* what the AI says. Black in Figma. */
+
+  --warning-bg: #fff1e3;
+  --success-bg: #e9f9ec;
+  --accent: #e8420f;
+  --accent-soft: #ffebe3;
+
+  --line: rgb(26 18 13 / 0.08);
+  --border: #e8e7e6; /* Figma border/default: edges of the top bar and call bar */
+  --glass: rgb(255 255 255 / 0.5);
+  --line-on-dark: rgb(255 255 255 / 0.16);
+
+  --r-chip: 10px;
+  --r-card: 16px;
+  --r-button: 24px;
+  --r-panel: 28px;
+  --r-screen: 24px;
+  --r-tablet: 56px;
+
+  /* Button, soft and tablet shadows have no spread: Figma lists one, but doesn't draw it on frames that
+     don't clip their content, so this is what the design actually looks like. */
+  --shadow-button-contact: 0 1px 2px rgb(41 23 10 / 0.08);
+  --shadow-button-lift: 0 6px 14px rgb(41 23 10 / 0.12);
+  --shadow-button-lift-small: 0 6px 14px -4px rgb(41 23 10 / 0.12);
+  --shadow-soft:
+    0 1px 2px rgb(41 23 10 / 0.05), 0 4px 10px rgb(41 23 10 / 0.06),
+    0 12px 24px rgb(41 23 10 / 0.08);
+  --shadow-card:
+    0 1px 2px rgb(41 23 10 / 0.05), 0 8px 18px -4px rgb(41 23 10 / 0.08),
+    0 24px 48px -12px rgb(41 23 10 / 0.13);
+  --shadow-tablet:
+    inset 0 0 2px rgb(255 255 255 / 0.28), 0 3px 6px rgb(36 20 10 / 0.16),
+    0 18px 32px rgb(36 20 10 / 0.2), 0 52px 90px rgb(36 20 10 / 0.34);
+
+  --waiting: #ff6a3d 14.286%, #e8420f 50%, #c7320b 85.714%; /* a caller is waiting for an answer */
+
+  --font-body: 'Outfit', system-ui, sans-serif;
+  --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+
+  /* Line heights are in px where Figma rounds the percentage to a whole pixel. */
+  --type-question: 700 148px/1 var(--font-display);
+  --type-button-large: 700 64px/1 var(--font-display);
+  --type-missed-question: 700 52px/54px var(--font-display);
+  --type-button-small: 700 42px/1 var(--font-display);
+  --type-ticket-title: 700 40px/42px var(--font-display);
+  --type-status: 600 35px/40px var(--font-body);
+  --type-ticket-items: 500 28px/37px var(--font-body);
+  --type-bar-title: 600 26px/31px var(--font-body);
+  --type-body: 400 22px/31px var(--font-body);
+  --type-body-strong: 500 22px/31px var(--font-body);
+  --type-caption-title: 600 60px/62px var(--font-body);
+  --type-caption-body: 400 28px/39px var(--font-body);
+  --type-label: 500 18px/23px var(--font-body);
+}

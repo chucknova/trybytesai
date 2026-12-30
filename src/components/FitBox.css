@@ -1,0 +1,10 @@
+.fit-box {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+}
+
+.fit-box__content {
+  transform-origin: 0 0;
+}

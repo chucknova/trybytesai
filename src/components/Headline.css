@@ -1,0 +1,16 @@
+.line {
+  display: block;
+}
+
+.headline {
+  width: 100%;
+  font: var(--type-question);
+  font-size: var(--headline-size);
+  letter-spacing: -0.01em;
+  transform-origin: 0 0;
+}
+
+.headline__answer {
+  display: inline-block;
+  transform-origin: 0 0;
+}

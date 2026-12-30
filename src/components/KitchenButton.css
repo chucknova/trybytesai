@@ -1,0 +1,53 @@
+.kitchen-button {
+  display: grid;
+  flex: 1 1 0;
+  place-items: center;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  border-radius: var(--r-button);
+  background: none;
+  color: var(--text);
+  font: var(--type-button-large);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.kitchen-button--primary {
+  color: var(--text-on-dark);
+}
+
+.kitchen-button--fixed {
+  flex: none;
+  width: 410px;
+}
+
+.kitchen-button--small {
+  font: var(--type-button-small);
+}
+
+.kitchen-button__surface {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  border-radius: inherit;
+  transform-origin: 0 0;
+}
+
+.kitchen-button__face {
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid var(--line);
+  border-radius: inherit;
+  background: var(--soft);
+  box-shadow: var(--shadow-button-contact);
+}
+
+.kitchen-button--primary .kitchen-button__face {
+  border-color: var(--line-on-dark);
+  background: var(--dark);
+}
+
+.kitchen-button__label {
+  position: relative;
+}

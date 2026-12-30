@@ -1,0 +1,58 @@
+.timer-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  height: 100%;
+  background: linear-gradient(106.05deg, var(--waiting));
+  color: var(--text-on-dark);
+}
+
+.timer-panel__ring {
+  display: grid;
+  place-items: center;
+}
+
+.timer-panel__ring > * {
+  grid-area: 1 / 1;
+}
+
+.timer-panel__svg {
+  width: 244px;
+  height: 244px;
+}
+
+.timer-panel__ring circle {
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 24.4;
+}
+
+.timer-panel__ring .timer-panel__track {
+  opacity: 0.28;
+}
+
+/* The remaining time starts at the top and runs clockwise. */
+.timer-panel__left {
+  transform: rotate(-90deg);
+  transform-origin: center;
+}
+
+.timer-panel__number {
+  margin-top: -8px;
+  font: 700 128px/1 var(--font-display);
+  letter-spacing: -0.01em; /* no tabular digits: from 9 down it is one centered digit */
+}
+
+.timer-panel__labels {
+  display: grid;
+}
+
+.timer-panel__label {
+  grid-area: 1 / 1;
+  font: 600 36px/41px var(--font-body);
+  font-feature-settings: 'liga';
+  letter-spacing: -0.01em;
+  text-align: center;
+}

@@ -1,0 +1,18 @@
+.bar-slot {
+  position: relative;
+  isolation: isolate; /* the bars stack among themselves, not over the list */
+  flex: none;
+  overflow: hidden;
+}
+
+.bar-slot__bar {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+}
+
+.bar-slot__bar--saved,
+.bar-slot__bar--missed {
+  z-index: 1;
+}

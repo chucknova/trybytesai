@@ -1,0 +1,181 @@
+.page {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  height: 100%;
+  overflow: hidden;
+}
+
+.page__main {
+  display: grid;
+  min-height: 0;
+  padding: clamp(16px, 3.6vw, 69px);
+  padding-bottom: 24px;
+}
+
+.page__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 clamp(16px, 3.6vw, 69px) 16px;
+}
+
+.page__note {
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.page__buttons {
+  display: flex;
+  gap: 4px;
+}
+
+.stage {
+  display: flex;
+  gap: 42px;
+  height: 100%;
+}
+
+.stage__side {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 470px;
+  padding: 6px 0;
+}
+
+.stage__call {
+  display: grid;
+  gap: 26px;
+}
+
+/* The edge cases need room under Start the call. There is nothing to read in the chat yet. */
+.stage__call--cases {
+  grid-template-rows: minmax(0, 1fr) auto;
+  height: 590px;
+}
+
+.stage__call--cases .chat {
+  display: grid;
+}
+
+.stage__call--cases .chat__card {
+  height: auto;
+}
+
+/* A tablet held upright: the caption and the chat side by side, above the same tablet. */
+.stage--stack {
+  flex-direction: column;
+  align-items: center;
+}
+
+.stage--stack .stage__side {
+  flex-direction: row;
+  gap: 60px;
+  width: 1270px;
+  height: 518px;
+}
+
+.stage--stack .caption {
+  flex: 1;
+  align-content: start;
+}
+
+.stage--stack .stage__call {
+  width: 470px;
+}
+
+.stage--stack .stage__call--cases {
+  height: 100%;
+}
+
+/* A phone: nothing is scaled, and the page can scroll when the window is very short. */
+.page:has(.page__main--phone) {
+  height: auto;
+  min-height: 100%;
+}
+
+.page__main--phone {
+  padding: max(10px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 0
+    max(12px, env(safe-area-inset-left));
+}
+
+.page__main--phone + .page__footer {
+  padding: 10px max(12px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom))
+    max(12px, env(safe-area-inset-left));
+}
+
+.page__main--phone + .page__footer .page__note {
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.stage--phone,
+.stage--phone-side {
+  gap: 10px;
+}
+
+.stage--phone {
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 496px;
+  margin: 0 auto;
+}
+
+.stage--phone .stage__side {
+  flex: 1;
+  gap: 8px;
+  width: 100%;
+  padding: 0;
+}
+
+.stage--phone-side .stage__side {
+  flex: 1;
+  gap: 8px;
+  width: auto;
+  min-width: 0;
+  padding: 0;
+}
+
+.stage--phone .stage__call,
+.stage--phone-side .stage__call {
+  flex: 1;
+  grid-template-rows: minmax(140px, 1fr) auto;
+  gap: 8px;
+}
+
+/* The whole week has to fit, and there is nothing to press yet. */
+.compact .stage__call--week .controls {
+  display: none;
+}
+
+/* No room for an empty chat above the edge cases. */
+.stage--phone .stage__call--cases,
+.stage--phone-side .stage__call--cases {
+  grid-template-rows: auto;
+  align-content: end;
+  height: auto;
+}
+
+.compact .stage__call--cases .chat {
+  display: none;
+}
+
+.full-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  background: var(--canvas);
+  transform-origin: 0 0;
+}
+
+.full-screen .controls {
+  height: 45px;
+}
+
+.full-screen .control--start {
+  flex: none;
+  padding: 0 24px;
+}

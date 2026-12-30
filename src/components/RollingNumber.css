@@ -1,0 +1,8 @@
+.rolling-number {
+  display: inline-grid;
+  justify-items: center;
+}
+
+.rolling-number > * {
+  grid-area: 1 / 1;
+}

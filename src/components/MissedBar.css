@@ -1,0 +1,35 @@
+.missed-bar {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  height: var(--missed-bar);
+  padding: 0 26px;
+  background: var(--warning-bg);
+}
+
+.missed-bar__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--text-on-dark);
+}
+
+.missed-bar__text {
+  display: grid;
+  flex: 1;
+  gap: 4px;
+}
+
+.missed-bar__title {
+  font: var(--type-bar-title);
+  font-feature-settings: 'liga'; /* see .ticket__items */
+  letter-spacing: -0.005em;
+}
+
+.missed-bar__detail {
+  font: var(--type-body);
+}
