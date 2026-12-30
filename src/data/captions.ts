@@ -14,7 +14,7 @@ export const CAPTIONS = {
   // Draft
   idle: {
     heading: ['The phone', 'rings.'],
-    body: 'Start the call, then watch the tablet when Sam asks something only the kitchen knows.',
+    body: "Start the call, then watch the tablet when Sam asks for something the AI can't say yes to by itself.",
   },
 
   /* On the phone */
